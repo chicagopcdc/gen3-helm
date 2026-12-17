@@ -49,8 +49,8 @@ spec:
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds}}
       containers:
         - name: gearbox
-          image: "{{ .Values.global.gearboxMatchingImage.repository }}:{{ .Values.global.gearboxMatchingImage.tag }}"
-          imagePullPolicy: {{ .Values.global.gearboxMatchingImage.pullPolicy }}
+          image: "{{ include "gearbox.image" . }}"
+          imagePullPolicy: {{ include "gearbox.imagePullPolicy" . }}
           env:
             - name: HOSTNAME
               value: {{ .Values.global.hostname | quote }}
@@ -90,19 +90,3 @@ spec:
             httpGet:
               path: /_status
               port: 80
-      initContainers:
-        - name: gearbox-db-migrate
-          image: "{{ .Values.global.gearboxMatchingImage.repository }}:{{ .Values.global.gearboxMatchingImage.tag }}"
-          imagePullPolicy: {{ .Values.global.gearboxMatchingImage.pullPolicy }}
-          volumeMounts:
-            {{- toYaml .Values.initVolumeMounts | nindent 12 }}
-          env:
-            {{- toYaml .Values.env | nindent 12 }}
-          resources:
-            {{- toYaml .Values.resources | nindent 12 }}
-          command: ["/bin/sh"]
-          args:
-            - "-c"
-            - |
-              poetry run alembic upgrade head
-

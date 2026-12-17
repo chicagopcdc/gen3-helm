@@ -148,11 +148,11 @@ dependencies:
     repository: "file://../amanuensis"
     condition: amanuensis.enabled
   - name: gearbox
-    version: 0.1.2
+    version: 0.1.3
     repository: "file://../gearbox"
     condition: gearbox.enabled
   - name: gearbox-middleware
-    version: 0.1.1
+    version: 0.1.2
     repository: "file://../gearbox-middleware"
     condition: gearbox-middleware.enabled
   - name: zendesk-wrapper
