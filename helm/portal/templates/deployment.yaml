@@ -292,6 +292,11 @@ spec:
             - name: REACT_APP_ENHANCED_UI
               value: {{ .Values.global.enhancedUi | quote }}
             {{- end }}
+            {{- if not (kindIs "invalid" .Values.global.enableAdminTools) }}
+            # a plain `if` would drop an unquoted boolean false (also what `--set ...=false` gives)
+            - name: ENABLE_ADMIN_TOOLS
+              value: {{ .Values.global.enableAdminTools | toString | quote }}
+            {{- end }}
             {{- if .Values.global.mapboxToken }}
             - name: MAPBOX_API_TOKEN
               # Optional token for mapbox api

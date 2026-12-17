@@ -107,6 +107,7 @@ global:
   # deployProductionDataUrl:
   # refreshProductionDataUrl:
   # enhancedUi: "true"  # GEARBOx portal: enable the enhanced matching UI (runtime setting)
+  # enableAdminTools: "false"  # GEARBOx portal: hide the admin tools (runtime setting); use where gearbox (matching) is not deployed
   # mapboxToken:
   # cookieDomain:
   # desNamespace:
