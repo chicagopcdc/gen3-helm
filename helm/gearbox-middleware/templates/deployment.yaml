@@ -95,11 +95,14 @@ spec:
               path: /_status
               port: 80
       initContainers:
+        # The middleware owns the schema: the image carries the alembic migrations for
+        # the pinned gearboxdatamodel rev, and it is the one gearbox service every
+        # environment runs. Concurrent runs are serialised by a postgres advisory lock.
         - name: gearbox-db-migrate
-          image: "{{ .Values.global.gearboxMatchingImage.repository }}:{{ .Values.global.gearboxMatchingImage.tag }}"
-          imagePullPolicy: {{ .Values.global.gearboxMatchingImage.pullPolicy }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
           volumeMounts:
-            {{- toYaml .Values.VolumeMounts | nindent 12 }}
+            {{- toYaml .Values.volumeMounts | nindent 12 }}
           env:
             {{- toYaml .Values.env | nindent 12 }}
           resources:

@@ -73,3 +73,23 @@ Create the name of the service account to use
 {{- default "gearbox-g3auto" .Values.externalSecrets.gearboxG3auto }}
 {{- end }}
 
+{{/*
+Image of the gearbox (matching) container: .Values.image, like every other service.
+DEPRECATED: global.gearboxMatchingImage (repository/tag/pullPolicy) still wins when set,
+so existing values files keep working. Remove it from your values and use gearbox.image.
+*/}}
+{{- define "gearbox.image" -}}
+{{- with .Values.global.gearboxMatchingImage -}}
+{{ .repository }}:{{ .tag }}
+{{- else -}}
+{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}
+{{- end -}}
+{{- end }}
+
+{{- define "gearbox.imagePullPolicy" -}}
+{{- with .Values.global.gearboxMatchingImage -}}
+{{ .pullPolicy | default "IfNotPresent" }}
+{{- else -}}
+{{ .Values.image.pullPolicy }}
+{{- end -}}
+{{- end }}

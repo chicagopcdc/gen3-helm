@@ -152,7 +152,7 @@ replicaCount: 1
 # -- (map) Docker image information.
 image:
   # -- (string) Docker repository.
-  repository: quay.io/cdis/gearbox
+  repository: quay.io/pcdc/gearbox_be
   # -- (string) Docker pull policy.
   pullPolicy: Always
   # -- (string) Overrides the image tag whose default is the chart appVersion.
@@ -258,12 +258,6 @@ env:
 
 # -- (list) Volumes to mount to the container.
 volumeMounts:
-  - name: config-volume
-    readOnly: true
-    mountPath: /gearbox/.env
-    subPath: gearbox.env
-
-initVolumeMounts:
   - name: config-volume
     readOnly: true
     mountPath: /gearbox/.env

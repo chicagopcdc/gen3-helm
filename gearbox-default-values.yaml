@@ -7,14 +7,6 @@ global:
   # Runtime setting: enable the enhanced matching UI (REACT_APP_ENHANCED_UI)
   enhancedUi: "true"
 
-  gearboxMatchingImage:
-    repository: "quay.io/pcdc/gearbox_be"
-    tag: "pcdc_dev_2026-05-15T13_40_52-05_00"
-    pullPolicy: IfNotPresent
-    # repository: gearbox-be
-    # tag: "test"
-    # pullPolicy: Never
-
 arborist:
   #local Dev Only
   postgres:
@@ -159,6 +151,14 @@ revproxy:
 
 gearbox:
   enabled: true
+  image:
+    repository: quay.io/pcdc/gearbox_be
+    tag: "pcdc_dev_2026-05-15T13_40_52-05_00"
+    pullPolicy: IfNotPresent
+  # image:
+  #   repository: gearbox-be
+  #   tag: "test"
+  #   pullPolicy: Never
 
 gearbox-middleware:
   enabled: true

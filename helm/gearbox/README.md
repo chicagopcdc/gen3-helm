@@ -87,12 +87,8 @@ A Helm chart for Kubernetes
 | global.topologySpread.topologyKey | string | `"topology.kubernetes.io/zone"` | The topology key to use for spreading. Defaults to "topology.kubernetes.io/zone". |
 | image | map | `{"pullPolicy":"Always","repository":"quay.io/cdis/gearbox","tag":""}` | Docker image information. |
 | image.pullPolicy | string | `"Always"` | Docker pull policy. |
-| image.repository | string | `"quay.io/cdis/gearbox"` | Docker repository. |
+| image.repository | string | `"quay.io/pcdc/gearbox_be"` | Docker repository. |
 | image.tag | string | `""` | Overrides the image tag whose default is the chart appVersion. |
-| initVolumeMounts[0].mountPath | string | `"/gearbox/.env"` |  |
-| initVolumeMounts[0].name | string | `"config-volume"` |  |
-| initVolumeMounts[0].readOnly | bool | `true` |  |
-| initVolumeMounts[0].subPath | string | `"gearbox.env"` |  |
 | metricsEnabled | bool | `nil` | Whether Metrics are enabled. |
 | partOf | string | `"Workspace-tab"` | Label to help organize pods and their use. Any value is valid, but use "_" or "-" to divide words. |
 | postgres | map | `{"database":null,"dbCreate":null,"dbRestore":false,"host":null,"password":null,"port":"5432","separate":false,"username":null}` | Postgres database configuration. If db does not exist in postgres cluster and dbCreate is set ot true then these databases will be created for you |
