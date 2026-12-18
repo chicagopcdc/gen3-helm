@@ -148,6 +148,11 @@ revproxy:
   image:
     repository: "quay.io/cdis/nginx"
     tag: "2026.04"
+  #additionalConfigs:
+    #qa-dashboard-service.conf: |
+      # qa-dashboard not deployed; intentionally empty, this was a fix for a 502 error happening in local dev
+      # when trying to access local assets. it might not be necessary for openshift.
+      
 
 gearbox:
   enabled: true
